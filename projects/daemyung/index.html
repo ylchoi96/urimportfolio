@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daemyung Family Sale — Choi Yoolim</title>
+<title>Daemyung &amp; OFFBEAUTY Family Sales — Choi Yoolim</title>
 <meta name="description" content="Case study: a closed, time-limited employee sale built on Cafe24 with an access-code entry, scheduled product drops, and category tabs.">
 <style>
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
@@ -170,7 +170,29 @@ pre.code{
   .item{transition:none}
 }
 </style>
-</head>
+<style>
+.wrap.hero,.wrap.sec{padding-inline:var(--page-x)}
+#sim,#offbeauty,#daemyung{scroll-margin-top:84px}
+.studyLinks{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 0}
+.studyLinks a,.beautyStudy a{display:inline-block;border:1px solid currentColor;padding:12px 18px;border-radius:32px;font-size:14px;color:inherit}
+.beautyStudy{margin-top:96px;padding-block:72px;border-top:1px solid #aaa;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.beautyStudy h2{font-size:clamp(32px,5vw,74px);letter-spacing:-.055em;line-height:1;margin:20px 0}
+.beautyStudy h3{margin:28px 0 8px}
+.beautyStudy p{line-height:1.65;margin:0 0 22px}
+.beautyStage{background:#e8e2f5;padding:clamp(16px,4vw,56px);color:#241d32}
+.beautyPanel{max-width:374px;margin:auto;padding:24px 18px;background:white;border-radius:24px;box-shadow:0 18px 48px #48336622}
+.beautyPanel small,.beautyStudy small{font-size:11px;letter-spacing:.1em;font-weight:700}
+.beautyHero{position:relative;overflow:hidden;background:linear-gradient(125deg,#eadfff,#b5a2ed);padding:36px 14px;margin:18px 0;font-size:clamp(32px,4vw,50px);line-height:.95;font-weight:bold;letter-spacing:-.06em}
+.beautyHero i,.beautyProducts span:before{content:'';display:block;width:40px;height:76px;background:linear-gradient(90deg,#ae9fc1,#fff 34%,#e9deff 68%,#9586ae);border-radius:6px;box-shadow:0 -16px 0 -5px #67547c,6px 8px 12px #45346424}
+.beautyHero i{position:absolute;right:13%;top:32%;transform:rotate(18deg)}
+.beautyPanel details{border-bottom:1px solid #ddd;font-size:14px}
+.beautyPanel summary{padding:16px 0;cursor:pointer;font-weight:bold}
+.beautyProducts{display:flex;gap:8px;padding-bottom:12px}
+.beautyProducts span{flex:1;text-align:center;background:#f6f3fa;padding:28px 0 10px;font-size:12px}
+.beautyProducts span:before{margin:0 auto 12px;width:30px;height:56px}
+.beautyProducts span+span:before{width:56px;height:34px;margin-top:22px;box-shadow:0 -9px #796887}
+@media(max-width:850px){.beautyStudy{grid-template-columns:1fr;gap:28px}.beautyStudy h2{font-size:clamp(30px,10vw,54px)}}
+</style></head>
 <body>
 
 <header class="topbar">
@@ -180,14 +202,14 @@ pre.code{
   </div>
 </header>
 
-<main>
+<main id="daemyung">
 
   <!-- Hero -->
   <section class="hero wrap">
-    <p class="type">Closed employee e-commerce event, Cafe24</p>
+    <p class="type">01 / Daemyung · Employee sale · Cafe24</p>
     <h1>Daemyung<br>Family Sale</h1>
     <p class="lede">A private, time-limited sale for Daemyung employees. I designed the experience from the entry screen onward and built the parts the platform didn’t provide: a code-gated entry, scheduled product drops, and category tabs.</p>
-    <dl class="facts">
+    <div class="studyLinks"><a href="#sim">Try the release timer ↓</a><a href="#offbeauty">02 OFFBEAUTY ↓</a></div><dl class="facts">
       <div><dt>Role</dt><dd>UI/UX design, event page design, front-end development</dd></div>
       <div><dt>Platform</dt><dd>Cafe24 (custom HTML/CSS/JavaScript on top of the theme)</dd></div>
       <div><dt>Scope</dt><dd>Intro, event landing, category tabs, timed releases, notices</dd></div>
@@ -195,16 +217,7 @@ pre.code{
     </dl>
   </section>
 
-  <div class="wrap hero-shots">
-    <figure class="shot" data-file="assets/intro-pc.jpg">
-      <img src="./assets/intro-pc.jpg" alt="Family sale entry screen on desktop" onerror="this.parentElement.classList.add('missing')">
-      <figcaption>Entry screen, desktop</figcaption>
-    </figure>
-    <figure class="shot phone" data-file="assets/intro-mo.jpg">
-      <img src="./assets/intro-mo.jpg" alt="Family sale entry screen on mobile" onerror="this.parentElement.classList.add('missing')">
-      <figcaption>Entry screen, mobile</figcaption>
-    </figure>
-  </div>
+  
 
   <!-- Overview / problem -->
   <section class="sec wrap">
@@ -278,20 +291,11 @@ pre.code{
     <div class="sec-head">
       <div class="step">1. Access code</div>
       <div>
-        <h2>A closed door that is easy to open.</h2>
+        <h2>Entering the employee sale.</h2>
         <p>The intro screen sets the tone of the event and asks for a single access code before anything else loads. Invalid codes get a clear message so employees can retry without contacting support.</p>
       </div>
     </div>
-    <div class="two">
-      <figure class="shot" data-file="assets/access-code.jpg">
-        <img src="./assets/access-code.jpg" alt="Access code input on the entry screen" onerror="this.parentElement.classList.add('missing')">
-        <figcaption>Code entry</figcaption>
-      </figure>
-      <figure class="shot" data-file="assets/access-error.jpg">
-        <img src="./assets/access-error.jpg" alt="Error message shown for an incorrect access code" onerror="this.parentElement.classList.add('missing')">
-        <figcaption>Incorrect code state</figcaption>
-      </figure>
-    </div>
+    
   </section>
 
   <!-- 2. Landing -->
@@ -303,16 +307,7 @@ pre.code{
         <p>The landing page puts release times and categories above the fold, so visitors understand the sale before they start browsing.</p>
       </div>
     </div>
-    <div class="hero-shots">
-      <figure class="shot" data-file="assets/landing-pc.jpg">
-        <img src="./assets/landing-pc.jpg" alt="Event landing page on desktop" onerror="this.parentElement.classList.add('missing')">
-        <figcaption>Landing, desktop</figcaption>
-      </figure>
-      <figure class="shot phone" data-file="assets/landing-mo.jpg">
-        <img src="./assets/landing-mo.jpg" alt="Event landing page on mobile" onerror="this.parentElement.classList.add('missing')">
-        <figcaption>Landing, mobile</figcaption>
-      </figure>
-    </div>
+    
   </section>
 
   <!-- 3. Time sale -->
@@ -332,7 +327,7 @@ pre.code{
       </div>
       <div class="sim-range">
         <label for="simTime" class="sr" style="position:absolute;left:-9999px">Simulated time of day</label>
-        <input type="range" id="simTime" min="540" max="1080" step="10" value="630">
+        <input type="range" aria-label="Simulated time of day" id="simTime" min="540" max="1080" step="10" value="630">
         <div class="sim-scale"><span>09:00</span><span>11:00</span><span>13:00</span><span>15:00</span><span>18:00</span></div>
       </div>
       <div class="drops">
@@ -372,14 +367,8 @@ setInterval(applyReleases, 30 * 1000); // re-check without a page reload</code><
     <p class="code-cap">Simplified for readability; the production script ran inside the Cafe24 theme.</p>
 
     <div class="two" style="margin-top:40px">
-      <figure class="shot" data-file="assets/timesale-before.jpg">
-        <img src="./assets/timesale-before.jpg" alt="Product area before release, showing the opening time" onerror="this.parentElement.classList.add('missing')">
-        <figcaption>Before release</figcaption>
-      </figure>
-      <figure class="shot" data-file="assets/timesale-open.jpg">
-        <img src="./assets/timesale-open.jpg" alt="Product area after release, products available to buy" onerror="this.parentElement.classList.add('missing')">
-        <figcaption>After release</figcaption>
-      </figure>
+      
+      
     </div>
   </section>
 
@@ -392,16 +381,7 @@ setInterval(applyReleases, 30 * 1000); // re-check without a page reload</code><
         <p>Daemyung and Beauty products sit under separate tabs, so people can switch categories without leaving the event page or losing their place in the schedule.</p>
       </div>
     </div>
-    <div class="two">
-      <figure class="shot" data-file="assets/tab-daemyung.jpg">
-        <img src="./assets/tab-daemyung.jpg" alt="Daemyung category tab selected" onerror="this.parentElement.classList.add('missing')">
-        <figcaption>Daemyung tab</figcaption>
-      </figure>
-      <figure class="shot" data-file="assets/tab-beauty.jpg">
-        <img src="./assets/tab-beauty.jpg" alt="Beauty category tab selected" onerror="this.parentElement.classList.add('missing')">
-        <figcaption>Beauty tab</figcaption>
-      </figure>
-    </div>
+    
   </section>
 
   <!-- 5. Notices -->
@@ -409,14 +389,11 @@ setInterval(applyReleases, 30 * 1000); // re-check without a page reload</code><
     <div class="sec-head">
       <div class="step">5. Service notices</div>
       <div>
-        <h2>Saying what’s happening during peaks.</h2>
+        <h2>Service notices during busy periods.</h2>
         <p>At each release the site was busy. Clear notices told people what to expect, such as slower loading or sold-out items, which kept them from repeatedly refreshing or leaving.</p>
       </div>
     </div>
-    <figure class="shot" data-file="assets/notice.jpg" style="max-width:760px">
-      <img src="./assets/notice.jpg" alt="Service notice for high-traffic periods" onerror="this.parentElement.classList.add('missing')">
-      <figcaption>High-traffic notice</figcaption>
-    </figure>
+    
   </section>
 
   <!-- Outcome -->
@@ -432,7 +409,24 @@ setInterval(applyReleases, 30 * 1000); // re-check without a page reload</code><
     </div>
   </section>
 
-</main>
+<section id="offbeauty" class="wrap beautyStudy">
+<div><small>02 &nbsp; / &nbsp; OFFBEAUTY</small>
+<h2>OFFBEAUTY<br>Family Sale</h2>
+<p>UI/UX design · Responsive front-end · Cafe24</p>
+<h3>What can I buy, and what’s included?</h3>
+<p>Mobile shoppers had to understand the offer, find a product and check the conditions in a short visit. I put the benefits first, followed by featured products and a separate area for event notices.</p>
+<h3>From layout to implementation</h3>
+<p>I designed and built the responsive event page in Cafe24. The order of the content stays consistent as the screen narrows, so shoppers can scan the offer before opening a product page.</p>
+<p><b>Interactive portfolio study</b><br>This reconstruction uses sample products and illustrative terms. Open the product and notice panels to explore the layout.</p>
+<a href="#daemyung">↑ Daemyung timed sale</a></div>
+<div class="beautyStage"><div class="beautyPanel">
+<small>OFFBEAUTY &nbsp; / &nbsp; DEMO</small>
+<div class="beautyHero">Family<br>Sale<i></i></div>
+<details open><summary>01 &nbsp; Member benefits</summary><p>Member pricing applies to selected skincare during the event.</p></details>
+<details open><summary>02 &nbsp; Featured skincare</summary>
+<div class="beautyProducts"><span>Daily serum</span><span>Face cream</span></div></details>
+<details><summary>03 &nbsp; Event terms</summary><p>Offers end when the event closes or stock runs out. Check each product for eligibility.</p></details>
+</div></div></section></main>
 
 <nav class="endnav" aria-label="Project navigation">
   <div class="wrap">
