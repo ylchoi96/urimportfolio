@@ -5349,7 +5349,21 @@ main>section.wrap:not(#top){--ink:#f2f0ea;--ink-soft:#b9b7b2;--ink-faint:#9f9d97
 @media(max-width:600px){main>section.wrap:not(#top){padding-block:60px!important}#about .section-head h2{font-size:36px!important}#about .about-right p{font-size:15px!important}#experience .role-period{font-size:13px!important}#work .project-caption h3{font-size:22px!important}}
 </style>
 
-</head>
+<style>
+@media(min-width:901px){
+#work #workList{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+#work #workList>.work-row{grid-column:span 2!important}
+#work #workList>.work-row:nth-last-child(-n+2){grid-column:span 3!important}
+}
+@media(min-width:601px) and (max-width:900px){
+#work #workList{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#work #workList>.work-row{grid-column:auto!important}
+}
+#work .family-card .project-visual{container-type:inline-size}
+#work .sale-cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:7%;color:#201931;background:radial-gradient(ellipse at 98% 88%,#9573ee 0%,transparent 56%),linear-gradient(125deg,#dbf6da,#d8cdfa 72%);text-align:left}
+#work .sale-cover strong{font:800 21cqw/.82 Inter,Arial,sans-serif;letter-spacing:-.08em;text-transform:none}
+#work .sale-cover small,#work .sale-cover span{font:700 2.65cqw/1.2 Inter,Arial,sans-serif;letter-spacing:.08em;color:#201931}
+</style></head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
 
@@ -5731,17 +5745,12 @@ archiveCards.unshift({title:'ANEW GOLF — Black Friday 2026',route:'./projects/
 archiveCards.forEach(c=>{const a=document.createElement('a');a.className='work-row';a.href=c.route;
 a.innerHTML=`<div class="project-visual"><img src="${c.image}" alt="${c.title} portfolio preview" loading="lazy" decoding="async"></div><div class="project-caption"><div><h3>${c.title}</h3><p>${c.description}</p><span class="meta">${c.meta}</span></div><span class="arrow" aria-hidden="true">↗</span></div>`;workList.appendChild(a)});
 
-/* Event projects: Daemyung links to its own case-study page; others open the overlay. */
 const eventRoutes = {2:'projects/daemyung/',3:'projects/daemyung/#offbeauty'};
-const more=document.createElement('div');more.className='more-work';more.innerHTML='<p>Family Sale Events · Cafe24</p>';
-[2,3].forEach(i=>{
-  const p=projects[i];const route=eventRoutes[i];
-  const el=document.createElement(route?'a':'button');el.className='event-row';
-  if(route){el.href=base+route;}else{el.type='button';el.addEventListener('click',()=>openCaseStudy(i));}
-  el.innerHTML=`<span><strong>${p.title}</strong><small>${i===2?'Employee access · Interactive release schedule':'Mobile shopping · Interactive offer and product layout'}</small></span><span aria-hidden="true">↗</span>`;
-  more.appendChild(el);
-});
-workList.appendChild(more);
+const familyCard=document.createElement('a');
+familyCard.className='work-row family-card';
+familyCard.href=base+eventRoutes[2];
+familyCard.innerHTML='<div class="project-visual" aria-hidden="true"><div class="sale-cover"><small>DAEMYUNG &nbsp; × &nbsp; OFFBEAUTY</small><strong>Family<br>Sale</strong><span>01 &nbsp; TIMED RELEASES &nbsp; / &nbsp; 02 &nbsp; BEAUTY</span></div></div><div class="project-caption"><div><h3>Family Sale Events</h3><p>Timed product releases for Daemyung and a mobile shopping experience for OFFBEAUTY.</p><span class="meta">Professional Work · UI/UX &amp; Cafe24</span></div><span class="arrow" aria-hidden="true">↗</span></div>';
+workList.appendChild(familyCard);
 
 /* ---------------- case study overlay ---------------- */
 const csOverlay = document.getElementById('csOverlay');
