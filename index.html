@@ -5764,8 +5764,8 @@ const projects = [
 const workList = document.getElementById('workList');
 const base = 'https://ylchoi96.github.io/urimportfolio/';
 const cards = [
-{index:0,route:'projects/lab-golf-korea/',image:'./aseets/lab-golf-thumb.jpg',alt:'L.A.B. GOLF KOREA desktop storefront',description:'Connecting putter discovery, custom options, and fitting reservations.',kind:'Commerce experience'},
 {index:1,route:'projects/anew-golf/',image:'./aseets/anew-golf-thumb.jpg',alt:'ANEW GOLF redesigned desktop storefront',description:'Balancing a golf fashion brand’s visual identity with a clearer shopping hierarchy.',kind:'Storefront redesign'},
+{index:0,route:'projects/lab-golf-korea/',image:'./aseets/lab-golf-thumb.jpg',alt:'L.A.B. GOLF KOREA desktop storefront',description:'Connecting putter discovery, custom options, and fitting reservations.',kind:'Commerce experience'},
 {index:4,route:'projects/snillo-stitch/',image:'./aseets/snillo-stitch-thumb.jpg',alt:'SNILLO STITCH redesigned desktop storefront',description:'Organizing a growing lifestyle catalogue into a clearer, maintainable storefront.',kind:'Storefront redesign'}
 ];
 cards.forEach((c,n)=>{const p=projects[c.index];const a=document.createElement('a');a.className='work-row';a.href=base+c.route;a.innerHTML=`<div class="project-visual"><span class="project-kind">${c.kind}</span><img src="${c.image}" alt="${c.alt}" loading="${n===0?'eager':'lazy'}" decoding="async"></div><div class="project-caption"><div><h3>${p.title}</h3><p>${c.description}</p><span class="meta">UI/UX design · Responsive web · Cafe24 implementation</span></div><span class="arrow" aria-hidden="true">↗</span></div>`;workList.appendChild(a)});
