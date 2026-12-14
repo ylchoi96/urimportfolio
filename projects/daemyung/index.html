@@ -20,8 +20,8 @@
   --green:#168C4D;          /* project accent from main index */
   --green-text:#5FD394;     /* readable green on dark */
   --green-wash:rgba(22,140,77,.16);
-  --maxw:1280px;
-  --page-x:clamp(20px,5vw,72px);
+  --maxw:1180px;
+  --page-x:clamp(20px,4vw,56px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -193,7 +193,7 @@ pre.code{
 .beautyProducts span+span:before{width:56px;height:34px;margin-top:22px;box-shadow:0 -9px #796887}
 @media(max-width:850px){.beautyStudy{grid-template-columns:1fr;gap:28px}.beautyStudy h2{font-size:clamp(30px,10vw,54px)}}
 </style><style>
-.case{width:min(90%,1240px);margin:auto}
+.case{width:min(100%,var(--maxw));margin:auto;padding-inline:var(--page-x)}
 .case header,.chapter{padding:clamp(44px,7vw,100px) 0;border-bottom:1px solid #444;scroll-margin-top:62px}
 .case small{font:600 12px/1.5 Inter,Arial,sans-serif;letter-spacing:.09em;color:#9adbb7}
 .case h1,.case h2{letter-spacing:-.055em;line-height:1.02;margin:20px 0}
@@ -219,6 +219,41 @@ pre.code{
 #zoom button{position:fixed;top:4vh;right:4vw;background:#151515;color:white;cursor:pointer;z-index:3}
 #sim{margin-top:36px;scroll-margin-top:80px}
 @media(max-width:760px){.quad,.trip{grid-template-columns:1fr 1fr}.mix{grid-template-columns:1fr}.mix figure:last-child{width:68%;margin:auto}.pair button{padding:3%}.case header p,.chapter>p{font-size:15px}.case h1{font-size:9vw}.trip figure:last-child{grid-column:span 2;width:60%;margin:auto}}
+</style><style>
+.case header{padding:90px 0 80px}
+.case h1{font-size:clamp(56px,7.7vw,104px);line-height:.94;letter-spacing:-.065em}
+.case h2{margin:0 0 16px;font-size:clamp(34px,4.6vw,60px)}
+.chapter{padding:80px 0}
+.chapter>p{margin:0}
+.frames{margin-top:42px;gap:28px}
+.pair{max-width:680px;margin-inline:auto}
+.quad{gap:clamp(14px,1.6vw,24px)}
+:is(.pair,.trip,.quad) button{aspect-ratio:1/2;padding:0;background:#efefed}
+:is(.pair,.trip,.quad) img{height:100%;object-fit:contain}
+.mix{grid-template-columns:minmax(0,2.35fr) minmax(0,1fr)}
+@media(min-width:961px){
+.chapter{display:grid;grid-template-columns:160px minmax(0,1fr);column-gap:40px}
+.chapter>small{grid-column:1;grid-row:1;padding-top:8px}
+.chapter>h2,.chapter>p{grid-column:2}
+.chapter>.frames,.chapter>#sim{grid-column:1/-1;width:100%}
+}
+@media(max-width:960px){
+.chapter>small{display:block;margin-bottom:12px}
+.chapter{padding:60px 0}
+.mix{grid-template-columns:1fr}
+.mix figure:last-child{width:min(70%,320px);margin:auto}
+}
+@media(max-width:760px){
+.frames{gap:20px 14px;margin-top:28px}
+.trip figure:last-child{width:calc(50% - 7px)}
+}
+@media(max-width:640px){
+:root{--page-x:18px}
+.case header{padding:56px 0 50px}
+.case h1{font-size:clamp(44px,14vw,68px)}
+.case h2{font-size:clamp(29px,8.3vw,42px)}
+.chapter{padding:46px 0}
+}
 </style></head><body><header class="topbar"><div class="wrap"><a href="../../">Yoolim Choi</a><a href="../../#work">← All work</a></div></header>
 <main class="case"><header><small>DAEMYUNG × OFFBEAUTY &nbsp; / &nbsp; CAFE24</small>
 <h1>Private Family Sale</h1><p>I designed and built one employee shopping event with two storefronts. After entering an access code, shoppers could choose Daemyung or OFFBEAUTY and switch between them throughout the sale.</p>
