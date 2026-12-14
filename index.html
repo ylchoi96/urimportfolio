@@ -5348,6 +5348,13 @@ main>section.wrap:not(#top){--ink:#f2f0ea;--ink-soft:#b9b7b2;--ink-faint:#9f9d97
 @media(max-width:900px){#about .section-head,#about .about-grid{grid-template-columns:1fr!important;gap:26px!important}#about .section-head>p{margin:0!important;max-width:600px!important}main>section.wrap:not(#top){padding-block:76px!important}}
 @media(max-width:600px){main>section.wrap:not(#top){padding-block:60px!important}#about .section-head h2{font-size:36px!important}#about .about-right p{font-size:15px!important}#experience .role-period{font-size:13px!important}#work .project-caption h3{font-size:22px!important}}
 </style>
+<style>
+#campaign-gallery{width:min(94vw,1080px);max-height:90dvh;border:0;padding:0;background:#eee;color:#161616;overscroll-behavior:contain}
+#campaign-gallery::backdrop{background:#111b}
+#campaign-gallery form{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4%;font-size:14px}
+#campaign-gallery button{background:#171717;color:white;border:0;border-radius:30px;padding:12px 18px;white-space:nowrap;cursor:pointer}
+#campaign-gallery img{width:100%;margin-top:8px}
+</style>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
@@ -5725,12 +5732,34 @@ const cards = [
 cards.forEach((c,n)=>{const p=projects[c.index];const a=document.createElement('a');a.className='work-row';a.href=base+c.route;a.innerHTML=`<div class="project-visual"><span class="project-kind">${c.kind}</span><img src="${c.image}" alt="${c.alt}" loading="${n===0?'eager':'lazy'}" decoding="async"></div><div class="project-caption"><div><h3>${p.title}</h3><p>${c.description}</p><span class="meta">UI/UX design · Responsive web · Cafe24 implementation</span></div><span class="arrow" aria-hidden="true">↗</span></div>`;workList.appendChild(a)});
 
 /* Additional projects from the original portfolio. */
-const archiveCards = [{"title": "Tiffany & Co.", "route": "./projects/tiffany/", "image": "https://ylchoi96.github.io/urimportfolio/aseets/tiffany-thumb.jpg", "description": "A personal redesign exploring luxury brand storytelling, navigation, and product presentation.", "meta": "Personal Project · Website Redesign"}, {"title": "SK magic", "route": "./projects/sk-magic/", "image": "https://ylchoi96.github.io/urimportfolio/aseets/sk-magic-thumb.jpg", "description": "Company work spanning desktop and mobile interfaces for a home-appliance website.", "meta": "Professional Work · Web & UI Design"}, {"title": "Campaign & Visual Design", "route": "./projects/campaign-visual-design/", "image": "./aseets/archive/page-31.jpg", "description": "Selected social content, advertising, promotional pages, banners, and product detail designs.", "meta": "Professional Work · Digital Design"}];
+const archiveCards = [{"title": "Tiffany & Co.", "route": "./projects/tiffany/", "image": "https://ylchoi96.github.io/urimportfolio/aseets/tiffany-thumb.jpg", "description": "A personal redesign exploring luxury brand storytelling, navigation, and product presentation.", "meta": "Personal Project · Website Redesign"}, {"title": "SK magic", "route": "./projects/sk-magic/", "image": "https://ylchoi96.github.io/urimportfolio/aseets/sk-magic-thumb.jpg", "description": "Company work spanning desktop and mobile interfaces for a home-appliance website.", "meta": "Professional Work · Web & UI Design"}, {"title": "Campaign & Visual Design", "route": "#campaign-gallery", "image": "./aseets/archive/page-31.jpg", "description": "Four mobile campaign designs for SK magic.", "meta": "Professional Work · Digital Design"}];
 archiveCards.unshift({title:'ANEW GOLF — Black Friday 2026',route:'./projects/anew-black-friday/',image:'https://anewgolf.com/bf26opt_bf_main_bg.webp',description:'A four-day campaign connecting bold visuals, daily benefits, timed releases, and responsive commerce.',meta:'Professional Work · Campaign Design & Cafe24'});
-archiveCards.forEach(c=>{const a=document.createElement('a');a.className='work-row';a.href=c.route;a.innerHTML=`<div class="project-visual"><img src="${c.image}" alt="${c.title} portfolio preview" loading="lazy" decoding="async"></div><div class="project-caption"><div><h3>${c.title}</h3><p>${c.description}</p><span class="meta">${c.meta}</span></div><span class="arrow" aria-hidden="true">↗</span></div>`;workList.appendChild(a)});
+archiveCards.forEach(c=>{const a=document.createElement('a');a.className='work-row';a.href=c.route;
+if(c.route==='#campaign-gallery'){
+  const gallery=document.createElement('dialog');
+  gallery.id='campaign-gallery';
+  gallery.setAttribute('aria-label','Campaign & Visual Design');
+  gallery.innerHTML='<form method="dialog"><strong>SK magic · Mobile campaigns</strong><button autofocus>Close ×</button></form>';
+  for(const n of [31,32,33,34]){
+    const link=document.createElement('a');
+    link.href='./aseets/archive/page-'+n+'.jpg';
+    link.target='_blank';
+    link.rel='noopener';
+    const img=document.createElement('img');
+    img.alt='SK magic mobile campaign '+(n-30)+' — open full size';
+    img.loading='lazy';
+    img.src=link.href;
+    link.append(img);
+    gallery.append(link);
+  }
+  document.body.append(gallery);
+  a.addEventListener('click',e=>{e.preventDefault();gallery.showModal();gallery.scrollTop=0;document.body.classList.add('lock')});
+  gallery.addEventListener('close',()=>document.body.classList.remove('lock'));
+}
+a.innerHTML=`<div class="project-visual"><img src="${c.image}" alt="${c.title} portfolio preview" loading="lazy" decoding="async"></div><div class="project-caption"><div><h3>${c.title}</h3><p>${c.description}</p><span class="meta">${c.meta}</span></div><span class="arrow" aria-hidden="true">↗</span></div>`;workList.appendChild(a)});
 
 /* Event projects: Daemyung links to its own case-study page; others open the overlay. */
-const eventRoutes = {2:'projects/daemyung/'};
+const eventRoutes = {};
 const more=document.createElement('div');more.className='more-work';more.innerHTML='<p>More work / Campaign experiences</p>';
 [2,3].forEach(i=>{
   const p=projects[i];const route=eventRoutes[i];
