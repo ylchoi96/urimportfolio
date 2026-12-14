@@ -5732,13 +5732,13 @@ archiveCards.forEach(c=>{const a=document.createElement('a');a.className='work-r
 a.innerHTML=`<div class="project-visual"><img src="${c.image}" alt="${c.title} portfolio preview" loading="lazy" decoding="async"></div><div class="project-caption"><div><h3>${c.title}</h3><p>${c.description}</p><span class="meta">${c.meta}</span></div><span class="arrow" aria-hidden="true">↗</span></div>`;workList.appendChild(a)});
 
 /* Event projects: Daemyung links to its own case-study page; others open the overlay. */
-const eventRoutes = {};
-const more=document.createElement('div');more.className='more-work';more.innerHTML='<p>More work / Campaign experiences</p>';
+const eventRoutes = {2:'projects/daemyung/',3:'projects/daemyung/#offbeauty'};
+const more=document.createElement('div');more.className='more-work';more.innerHTML='<p>Family Sale Events · Cafe24</p>';
 [2,3].forEach(i=>{
   const p=projects[i];const route=eventRoutes[i];
   const el=document.createElement(route?'a':'button');el.className='event-row';
   if(route){el.href=base+route;}else{el.type='button';el.addEventListener('click',()=>openCaseStudy(i));}
-  el.innerHTML=`<span><strong>${p.title}</strong><small>${p.type} · UI design &amp; implementation</small></span><span aria-hidden="true">↗</span>`;
+  el.innerHTML=`<span><strong>${p.title}</strong><small>${i===2?'Employee access · Interactive release schedule':'Mobile shopping · Interactive offer and product layout'}</small></span><span aria-hidden="true">↗</span>`;
   more.appendChild(el);
 });
 workList.appendChild(more);
